@@ -17,16 +17,20 @@ pnpm db:status
 cp supabase/functions/.env.example supabase/functions/.env
 ```
 
-To register ORCID against the local Auth service, put `ORCID_CLIENT_ID`, `ORCID_CLIENT_SECRET`, and `SUPABASE_SERVICE_ROLE_KEY` in `supabase/.env.local`, then run `./scripts/register-orcid-provider.sh`. See `.env.example`.
+To register ORCID against the local Auth service, copy `.env.example` to `supabase/.env.local`, fill in `ORCID_CLIENT_ID`, `ORCID_CLIENT_SECRET`, and `SUPABASE_SERVICE_ROLE_KEY`, then run `./scripts/register-orcid-provider.sh`. Edge Function environment variables live in `supabase/functions/.env.example`.
 
 ## Checks
 
 ```sh
+pnpm test:functions
+pnpm check:functions
+pnpm audit --audit-level moderate
 pnpm db:reset
 bash scripts/phase4-payout-db.sh
 pnpm db:rls
-deno test --no-config supabase/functions/
 ```
+
+If `psql` is not installed on the host, run `pnpm exec supabase test db` to execute the pgTAP suites inside the local database container.
 
 ## Security
 

@@ -1,4 +1,4 @@
-# Defaults for this repository. Each app, crate, and package also carries its own .gitignore.
+# Defaults for this repository.
 
 # Dependencies
 node_modules/
@@ -6,25 +6,11 @@ node_modules/
 .pnpm-debug.log*
 
 # Build output and caches
-.turbo/
 dist/
 build/
-.svelte-kit/
-.output/
-.vercel/
-.netlify/
-.wrangler/
-.vite/
 *.tsbuildinfo
-.eslintcache
-.stylelintcache
 coverage/
 .nyc_output/
-
-# Rust
-target/
-**/*.rs.bk
-.cargo/hakari.toml.bak
 
 # Secrets and local env (templates stay tracked)
 .env
@@ -42,19 +28,6 @@ credentials.json
 supabase/.env.local
 supabase/.temp/
 supabase/.branches/
-
-# Tests
-playwright-report/
-test-results/
-blob-report/
-playwright/.cache/
-report.json
-
-# Foundry
-contracts/out/
-contracts/cache/
-contracts/broadcast/
-contracts/lib/
 
 # Editors and OS
 .idea/

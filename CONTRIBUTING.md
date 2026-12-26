@@ -22,20 +22,22 @@ Leave secrets empty in git. Copy real values into untracked env files only.
 ## Checks
 
 ```sh
+pnpm test:functions
+pnpm check:functions
+pnpm audit --audit-level moderate
 pnpm db:start
 pnpm db:reset
 bash scripts/phase4-payout-db.sh
 pnpm db:rls
-deno test --no-config supabase/functions/
 ```
 
-Escrow tests stay on a local chain or Base Sepolia. Do not deploy to mainnet, and do not put a mainnet key in the repo.
+Fiat, paymaster, and escrow helper tests stay in test mode and on Base Sepolia. Do not deploy to mainnet, and do not put a mainnet key or live Stripe key in the repo.
 
 ## Commits
 
 Use a conventional commit subject: `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, or `chore:`.
 
-Keep pull requests focused. Do not commit `.env` files, service role keys, ORCID or OSF client secrets, Stripe keys, or deployer keys.
+Keep pull requests focused. Do not commit `.env` files, service role keys, ORCID or OSF client secrets, object storage keys, or Stripe keys.
 
 ## Security
 
