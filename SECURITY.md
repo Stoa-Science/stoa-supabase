@@ -16,6 +16,18 @@ We will acknowledge the report and work on a fix before any public disclosure.
 - Whether the issue is in a SQL migration, a row level security policy, a database RPC or trigger, an Edge Function, or local Auth configuration.
 - The impact: data exposure, a broken access check, or a fund movement on a test network.
 
+## MFA recovery
+
+A user who loses their TOTP device stays at AAL1, so the restrictive email MFA policies in `20261226120000_enforce_email_mfa_rls.sql` keep blocking their writes and private reads. Recovery happens by unenrolling the lost factor, never by weakening the policies:
+
+1. Verify the user's identity through a support channel, for example an ORCID or GitHub confirmation already on file.
+2. An admin unenrolls the lost TOTP factor:
+   - Supabase Dashboard: Authentication, then Users, then the affected user, then remove the lost TOTP factor under the MFA factors list.
+   - Or the admin MFA API: `DELETE /auth/v1/admin/users/{user_id}/factors/{factor_id}` with a service role key.
+3. The user signs in again with their password and enrolls a fresh TOTP factor. The next session is AAL2 and the normal permissive policies apply.
+
+Do not add temporary exemptions to `public.has_required_mfa()` or the restrictive policies for a locked-out user. Factor unenrollment is the only supported recovery path, and it restores access without weakening RLS enforcement.
+
 ## Out of scope
 
 - Mainnet deployment. Stoa refuses mainnet chain ids and live Stripe keys. Do not send a mainnet key.

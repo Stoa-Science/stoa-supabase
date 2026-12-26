@@ -85,7 +85,7 @@ select ok(
 
 select ok(
   (
-    select count(*) = 10
+    select count(*) = 11
        and count(*) filter (
          where p.proname in (
            'apply_moderation_action',
@@ -93,13 +93,14 @@ select ok(
            'field_pool_standings',
            'field_pool_summary',
            'fork_project',
+           'has_required_mfa',
            'project_escrow_balance',
            'project_public_donors',
            'search_projects',
            'search_researchers',
            'sync_my_orcid'
          )
-       ) = 10
+       ) = 11
       from pg_proc p
       join pg_namespace n on n.oid = p.pronamespace
      where n.nspname = 'public'
