@@ -57,6 +57,10 @@ project_contributors.project_contributors_delete_involved d authenticated
 project_contributors.project_contributors_insert_owner a authenticated
 project_contributors.project_contributors_select r anon,authenticated
 project_contributors.project_contributors_update_involved w authenticated
+project_summary_translations.project_summary_translations_delete_owner d authenticated
+project_summary_translations.project_summary_translations_insert_owner a authenticated
+project_summary_translations.project_summary_translations_select r anon,authenticated
+project_summary_translations.project_summary_translations_update_owner w authenticated
 projects.projects_insert_own a authenticated
 projects.projects_select r anon,authenticated
 projects.projects_update_own w authenticated
@@ -114,8 +118,8 @@ select is(
       from exprs
      where expr ~* '\(\s*SELECT\s+auth\.uid\(\)'
   ),
-  34,
-  'thirty-four policies cache auth.uid() in a scalar subquery'
+  38,
+  'thirty-eight policies cache auth.uid() in a scalar subquery'
 );
 
 select is(

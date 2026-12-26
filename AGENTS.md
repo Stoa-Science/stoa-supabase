@@ -6,7 +6,7 @@ Stoa (`stoa.science`) is an open-access scientific publishing, open peer-review,
 This repository holds the Stoa database (`supabase/migrations`, `supabase/tests`, `supabase/seed.sql`), local Supabase config, the Edge Functions (`supabase/functions/`), and the database test scripts in `scripts/`.
 
 ## Locked Tech Stack
-- **Backend & Auth (`supabase/`):** Supabase (PostgreSQL, Row Level Security, Edge Functions) + ORCID OAuth (`custom:orcid`) as primary researcher auth alongside GitHub/Google/Email.
+- **Backend & Auth (`supabase/`):** Supabase (PostgreSQL, Row Level Security, Edge Functions) + ORCID OAuth (`custom:orcid`) as primary researcher auth alongside GitHub/Google/Microsoft/Email.
 - **Vendored helpers:** Edge Functions import shared helpers from `supabase/functions/_shared/vendor/`, copied from Stoa-Science/stoa-shared. Update the copies when the shared source changes.
 
 ## Mandatory Context Routing

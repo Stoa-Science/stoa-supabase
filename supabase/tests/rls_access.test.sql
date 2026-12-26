@@ -16,7 +16,7 @@ select no_plan();
 
 select ok(
   (
-    select count(*) = 21
+    select count(*) = 22
        and count(*) filter (
          where c.relname in (
            'activity_heartbeats',
@@ -32,6 +32,7 @@ select ok(
            'osf_files',
            'payouts',
            'project_contributors',
+           'project_summary_translations',
            'projects',
            'published_artifacts',
            'review_threads',
@@ -41,7 +42,7 @@ select ok(
            'uploads',
            'users'
          )
-       ) = 21
+       ) = 22
       from pg_class c
       join pg_namespace n on n.oid = c.relnamespace
      where n.nspname = 'public'
