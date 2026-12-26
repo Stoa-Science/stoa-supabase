@@ -26,7 +26,8 @@ for test_file in \
   supabase/tests/publishing_moderation.test.sql \
   supabase/tests/forks_coauthors.test.sql \
   supabase/tests/topic_gifts_voting.test.sql \
-  supabase/tests/checkout_event.test.sql; do
+  supabase/tests/checkout_event.test.sql \
+  supabase/tests/summary_translations.test.sql; do
   run_pgtap_file "${DB_URL}" "${test_file}" "RLS penetration tests"
 done
 

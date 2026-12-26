@@ -50,6 +50,7 @@ jobs:
           supabase/functions/stripe-checkout-webhook/index.test.ts
           supabase/functions/stripe-connect/index.test.ts
           supabase/functions/stripe-payout/index.test.ts
+          supabase/functions/translate-summary/index.test.ts
       - run: >
           deno check --no-config
           supabase/functions/fiat-status/index.ts
@@ -69,6 +70,7 @@ jobs:
           supabase/functions/artifact-url/index.ts
           supabase/functions/content-report/index.ts
           supabase/functions/moderate-content/index.ts
+          supabase/functions/translate-summary/index.ts
 
   gitleaks:
     runs-on: ubuntu-latest

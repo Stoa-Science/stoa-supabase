@@ -518,3 +518,7 @@ verify_jwt = false
 
 [functions.moderate-content]
 verify_jwt = false
+
+# Quiet-when-unset summary translation cache endpoint.
+[functions.translate-summary]
+verify_jwt = false
