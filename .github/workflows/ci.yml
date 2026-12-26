@@ -51,8 +51,10 @@ jobs:
           supabase/functions/stripe-connect/index.test.ts
           supabase/functions/stripe-payout/index.test.ts
           supabase/functions/translate-summary/index.test.ts
+          supabase/functions/upload-finalize/index.test.ts
       - run: >
           deno check --no-config
+          supabase/functions/fiat-onramp/index.ts
           supabase/functions/fiat-status/index.ts
           supabase/functions/field-pool-onramp/index.ts
           supabase/functions/heartbeat-confirm/index.ts
