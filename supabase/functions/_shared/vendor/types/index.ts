@@ -1,4 +1,4 @@
-// Vendored copy of packages/types/src/index.ts from Stoa-Science/stoa-shared (tag v0.1.0). Keep in sync with that source.
+// Vendored copy of packages/types/src/index.ts from Stoa-Science/stoa-shared (tag v0.1.2). Keep in sync with that source.
 // packages/types/src/index.ts
 
 /** Account roles. ORCID sign-in promotes a donor to researcher. */
@@ -110,6 +110,20 @@ export interface ProjectDraftInput {
 	subfield_id: string | null;
 	license?: ProjectLicense | null;
 	language_code?: string;
+}
+
+/** A clearly labeled translation of a project's plain-language summary. */
+export interface ProjectSummaryTranslation {
+	id: string;
+	project_id: string;
+	target_language: string;
+	source_language: string;
+	source_sha256: string;
+	translated_summary: string;
+	is_machine_translated: boolean;
+	provider_label: string | null;
+	created_at: string;
+	updated_at: string;
 }
 
 /** A published manuscript, dataset, or supplement file linked to an immutable blob. */
