@@ -43,6 +43,10 @@ jobs:
       - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
         with:
           deno-version: v2.x
+      - name: Check shell scripts and Supabase config
+        run: |
+          bash -n scripts/*.sh scripts/lib/*.sh
+          python3 -c 'import tomllib; tomllib.load(open("supabase/config.toml", "rb"))'
       - run: deno test --no-config supabase/functions/
       - run: deno check --no-config supabase/functions/*/index.ts
 
