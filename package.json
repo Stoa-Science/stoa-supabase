@@ -1,0 +1,22 @@
+{
+	"name": "stoa-supabase",
+	"private": true,
+	"version": "0.1.0",
+	"license": "AGPL-3.0-or-later",
+	"description": "Stoa database, row level security policies, and Supabase Edge Functions.",
+	"type": "module",
+	"packageManager": "pnpm@12.30.1",
+	"engines": {
+		"node": ">=22"
+	},
+	"scripts": {
+		"db:start": "pnpm exec supabase start",
+		"db:reset": "pnpm exec supabase db reset",
+		"db:status": "pnpm exec supabase status",
+		"db:rls": "bash scripts/rls-penetration.sh",
+		"test:functions": "deno test --no-config supabase/functions/"
+	},
+	"devDependencies": {
+		"supabase": "^2.109.1"
+	}
+}

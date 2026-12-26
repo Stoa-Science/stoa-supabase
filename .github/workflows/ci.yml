@@ -1,0 +1,86 @@
+# .github/workflows/ci.yml
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  DO_NOT_TRACK: '1'
+  TURBO_TELEMETRY_DISABLED: '1'
+
+jobs:
+  db:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec supabase start
+      - run: pnpm db:reset
+      - run: bash scripts/phase4-payout-db.sh
+      - run: bash scripts/rls-penetration.sh
+
+  functions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: >
+          deno test --no-config
+          supabase/functions/_shared/mail.test.ts
+          supabase/functions/_shared/s3.test.ts
+          supabase/functions/_shared/publishing.test.ts
+          supabase/functions/field-pool-onramp/index.test.ts
+          supabase/functions/heartbeat-confirm/index.test.ts
+          supabase/functions/heartbeat-dispatch/index.test.ts
+          supabase/functions/osf-import/index.test.ts
+          supabase/functions/osf-poll/index.test.ts
+          supabase/functions/osf-webhook/index.test.ts
+          supabase/functions/sponsor-deposit/index.test.ts
+          supabase/functions/stripe-checkout-webhook/index.test.ts
+          supabase/functions/stripe-connect/index.test.ts
+          supabase/functions/stripe-payout/index.test.ts
+      - run: >
+          deno check --no-config
+          supabase/functions/fiat-status/index.ts
+          supabase/functions/field-pool-onramp/index.ts
+          supabase/functions/heartbeat-confirm/index.ts
+          supabase/functions/heartbeat-dispatch/index.ts
+          supabase/functions/osf-import/index.ts
+          supabase/functions/osf-poll/index.ts
+          supabase/functions/osf-webhook/index.ts
+          supabase/functions/sponsor-deposit/index.ts
+          supabase/functions/stripe-checkout-webhook/index.ts
+          supabase/functions/stripe-connect/index.ts
+          supabase/functions/stripe-payout/index.ts
+          supabase/functions/publishing-status/index.ts
+          supabase/functions/upload-intent/index.ts
+          supabase/functions/upload-finalize/index.ts
+          supabase/functions/artifact-url/index.ts
+          supabase/functions/content-report/index.ts
+          supabase/functions/moderate-content/index.ts
+
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install gitleaks
+        run: |
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz" \
+            | tar -xz -C /usr/local/bin gitleaks
+      - name: Scan git history
+        run: gitleaks detect --source . --config .gitleaks.toml --redact --no-banner --exit-code 1
+      - name: Scan the working tree
+        run: gitleaks detect --no-git --source . --config .gitleaks.toml --redact --no-banner --exit-code 1
