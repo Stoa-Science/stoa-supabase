@@ -8,9 +8,12 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 env:
   DO_NOT_TRACK: '1'
-  TURBO_TELEMETRY_DISABLED: '1'
 
 jobs:
   db:
@@ -25,6 +28,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm audit --audit-level moderate
       - run: pnpm exec supabase start
       - run: pnpm db:reset
       - run: bash scripts/phase4-payout-db.sh
@@ -39,40 +43,8 @@ jobs:
       - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
         with:
           deno-version: v2.x
-      - run: >
-          deno test --no-config
-          supabase/functions/_shared/mail.test.ts
-          supabase/functions/_shared/s3.test.ts
-          supabase/functions/_shared/publishing.test.ts
-          supabase/functions/field-pool-onramp/index.test.ts
-          supabase/functions/heartbeat-confirm/index.test.ts
-          supabase/functions/heartbeat-dispatch/index.test.ts
-          supabase/functions/osf-import/index.test.ts
-          supabase/functions/osf-poll/index.test.ts
-          supabase/functions/osf-webhook/index.test.ts
-          supabase/functions/sponsor-deposit/index.test.ts
-          supabase/functions/stripe-checkout-webhook/index.test.ts
-          supabase/functions/stripe-connect/index.test.ts
-          supabase/functions/stripe-payout/index.test.ts
-      - run: >
-          deno check --no-config
-          supabase/functions/fiat-status/index.ts
-          supabase/functions/field-pool-onramp/index.ts
-          supabase/functions/heartbeat-confirm/index.ts
-          supabase/functions/heartbeat-dispatch/index.ts
-          supabase/functions/osf-import/index.ts
-          supabase/functions/osf-poll/index.ts
-          supabase/functions/osf-webhook/index.ts
-          supabase/functions/sponsor-deposit/index.ts
-          supabase/functions/stripe-checkout-webhook/index.ts
-          supabase/functions/stripe-connect/index.ts
-          supabase/functions/stripe-payout/index.ts
-          supabase/functions/publishing-status/index.ts
-          supabase/functions/upload-intent/index.ts
-          supabase/functions/upload-finalize/index.ts
-          supabase/functions/artifact-url/index.ts
-          supabase/functions/content-report/index.ts
-          supabase/functions/moderate-content/index.ts
+      - run: deno test --no-config supabase/functions/
+      - run: deno check --no-config supabase/functions/*/index.ts
 
   gitleaks:
     runs-on: ubuntu-latest

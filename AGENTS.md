@@ -10,7 +10,7 @@ This repository holds the Stoa database (`supabase/migrations`, `supabase/tests`
 - **Vendored helpers:** Edge Functions import shared helpers from `supabase/functions/_shared/vendor/`, copied from Stoa-Science/stoa-shared. Update the copies when the shared source changes.
 
 ## Mandatory Context Routing
-Read the relevant specification in `docs/` BEFORE designing or modifying code in that domain:
+Read the relevant specification in `Stoa-Science/stoa-web` BEFORE designing or modifying code in that domain:
 1. UI copy, researcher workflows, Open Foundations, or OSF imports -> `docs/01-product-and-lifecycle.md` in Stoa-Science/stoa-web
 2. Workspace structure, Rust `gix` VCS, Git LFS server/client, or Tauri editor -> `docs/02-architecture-and-vcs.md` in Stoa-Science/stoa-web
 3. SQL migrations, RLS policies, Edge Functions, or ORCID OAuth -> `docs/03-database-and-auth.md` in Stoa-Science/stoa-web

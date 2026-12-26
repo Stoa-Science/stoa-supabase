@@ -14,7 +14,8 @@
 		"db:reset": "pnpm exec supabase db reset",
 		"db:status": "pnpm exec supabase status",
 		"db:rls": "bash scripts/rls-penetration.sh",
-		"test:functions": "deno test --no-config supabase/functions/"
+		"test:functions": "deno test --no-config supabase/functions/",
+		"check:functions": "deno check --no-config supabase/functions/*/index.ts"
 	},
 	"devDependencies": {
 		"supabase": "^2.109.1"
